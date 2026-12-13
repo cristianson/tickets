@@ -27,7 +27,7 @@ from shapely.geometry import box, mapping
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "data")
 BUCKET = "overturemaps-us-west-2"
-RELEASE = "2026-09-23.1"
+RELEASE = "2026-11-18.0"
 
 # Must match the render size in render.mjs (CSS pixels, MapLibre 512px tiles).
 VIEW_WIDTH, VIEW_HEIGHT = 947, 567
@@ -108,8 +108,14 @@ def english_name(names):
     common = (names or {}).get("common") or []
     for key, value in common:
         if key == "en":
-            return value
+            return first_name(value)
     return None
+
+
+def first_name(name):
+    """OSM separates alternative names with ';' (e.g. two spellings in Galle):
+    keep the first."""
+    return name.split(";")[0].strip() if name else name
 
 
 def fetch_city(fs, city):
@@ -158,7 +164,7 @@ def fetch_city(fs, city):
         if any("is_tunnel" in (flag.get("values") or []) for flag in (r["road_flags"] or [])):
             continue
         if r["subtype"] == "road" and r["class"] in ROAD_CLASSES:
-            add("road", r["geometry"], {"class": r["class"], "name": (r["names"] or {}).get("primary")})
+            add("road", r["geometry"], {"class": r["class"], "name": first_name((r["names"] or {}).get("primary"))})
         elif r["subtype"] == "rail" and r["class"] in RAIL_CLASSES:
             add("rail", r["geometry"])
 
@@ -168,7 +174,7 @@ def fetch_city(fs, city):
             continue
         add("place", r["geometry"], {
             "subtype": r["subtype"],
-            "name": r["names"]["primary"],
+            "name": first_name(r["names"]["primary"]),
             "name_en": english_name(r["names"]),
             "population": r["population"] or 0,
             "prominence": ((r["cartography"] or {}).get("prominence")) or 0,

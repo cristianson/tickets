@@ -10,6 +10,7 @@
     { "id": "funchal", "label": "Funchal", "center": [-16.912, 32.652], "zoom": 13.35, "coastal": true },
     { "id": "bucharest", "label": "Bucharest", "center": [26.100, 44.433], "zoom": 12.35 },
     { "id": "dublin", "label": "Dublin", "center": [-6.260, 53.348], "zoom": 12.45, "coastal": true },
-    { "id": "prague", "label": "Prague", "center": [14.421, 50.086], "zoom": 12.55 }
+    { "id": "prague", "label": "Prague", "center": [14.421, 50.086], "zoom": 12.55 },
+    { "id": "galle", "label": "Galle", "center": [80.220, 6.037], "zoom": 13.55, "coastal": true }
   ]
 }

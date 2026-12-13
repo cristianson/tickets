@@ -60,6 +60,12 @@ import pragueMapLight from "@/assets/maps/light/bg_prague.webp";
 import pragueMapDark from "@/assets/maps/dark/bg_prague.webp";
 import pragueMapLightMobile from "@/assets/maps/mobile/light/bg_prague.webp";
 import pragueMapDarkMobile from "@/assets/maps/mobile/dark/bg_prague.webp";
+import galleFront from "@/assets/tickets/galle/galle_front.webp";
+import galleBack from "@/assets/tickets/galle/galle_back.webp";
+import galleMapLight from "@/assets/maps/light/bg_galle.webp";
+import galleMapDark from "@/assets/maps/dark/bg_galle.webp";
+import galleMapLightMobile from "@/assets/maps/mobile/light/bg_galle.webp";
+import galleMapDarkMobile from "@/assets/maps/mobile/dark/bg_galle.webp";
 
 // Images are statically imported so Next.js knows their dimensions (no layout
 // shift), generates blur placeholders, and serves them from content-hashed,
@@ -164,6 +170,14 @@ const Cities: CityData[] = [
     ticketImage: { front: pragueFront, back: pragueBack },
     backgroundImage: { light: pragueMapLight, dark: pragueMapDark },
     mobileBackgroundImage: { light: pragueMapLightMobile, dark: pragueMapDarkMobile },
+  },
+  {
+    city: "Galle, Sri Lanka",
+    slug: "galle",
+    transport: "Train",
+    ticketImage: { front: galleFront, back: galleBack },
+    backgroundImage: { light: galleMapLight, dark: galleMapDark },
+    mobileBackgroundImage: { light: galleMapLightMobile, dark: galleMapDarkMobile },
   },
 ];
 
