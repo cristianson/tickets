@@ -42,6 +42,7 @@ A small and fun collection of real public transport tickets I collected from the
 The maps behind the tickets are drawn from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, with the colours of two Snazzy Maps themes: "Even Lighter" by Anda (light) and "Shades of Grey" by Adam Krogh (dark). Both themes use the same data and framing, so they only differ in colour.
 
 1. `pip install pyarrow shapely`, then `python3 scripts/maps/fetch_osm.py` downloads each city's data (from the Overture Maps release of OpenStreetMap, no account needed) into `scripts/maps/data/`.
+   Overture keeps only its last two monthly releases, so if the script says the path does not exist, set `RELEASE` in `scripts/maps/fetch_osm.py` to the newest one (the folders under `release/` in the public `overturemaps-us-west-2` S3 bucket).
 2. `npm run render-maps` draws `assets/maps/light/` and `assets/maps/dark/` with MapLibre in Google Chrome (or set `CHROMIUM_PATH` to a Chromium).
 3. `npm run optimize-images` regenerates the phone crops and the AVIF versions.
 
